@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="ru" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Истории в подарок — Интернет-магазин книг в РФ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            500: '#c25e00',
+                            600: '#a34800',
+                            700: '#843700',
+                            800: '#632900',
+                            900: '#421a00',
+                        },
+                        accent: {
+                            50: '#f0fdf4',
+                            500: '#15803d',
+                            600: '#166534'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .font-serif-title {
+            font-family: 'Merriweather', serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 9999px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .book-card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+        .dark .book-card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+        .badge-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .6; }
+        }
+    </style>
+</head>
+<body class="bg-amber-50/40 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-amber-200 dark:selection:bg-amber-900">
+
+    <!-- TOP NAVIGATION HEADER -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-amber-100 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- Logo & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <a href="#" onclick="showSection('catalog'); return false;" class="flex items-center gap-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-book-bookmark text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-bold font-serif-title tracking-tight text-slate-900 dark:text-amber-400 block leading-none">
+                                Истории <span class="text-amber-600 dark:text-amber-500">в подарок</span>
+                            </span>
+                            <span class="text-[10px] font-medium tracking-widest text-slate-500 dark:text-slate-400 uppercase flex items-center gap-1 mt-1">
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Доставка по всей РФ
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Central Search Bar with Autocomplete -->
+                <div class="flex-1 max-w-2xl hidden md:block relative">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="global-search" placeholder="Поиск по названию, автору, жанру или ISBN..." 
+                            class="w-full pl-11 pr-10 py-2.5 bg-slate-100 dark:bg-slate-800/80 border border-transparent dark:border-slate-700/60 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white dark:focus:bg-slate-800 transition-all dark:text-slate-100 placeholder-slate-400">
+                        <button id="clear-search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                    <!-- Live Search Results Dropdown -->
+                    <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 max-h-96 overflow-y-auto custom-scrollbar z-50">
+                        <div id="search-results-list" class="p-2 divide-y divide-slate-100 dark:divide-slate-800">
+                            <!-- Results populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Utility Icons & Theme Switcher -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- Wishlist Button -->
+                    <button onclick="showSection('wishlist')" class="relative p-2.5 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-slate-800 rounded-2xl transition group" title="Избранное">
+                        <i class="fa-regular fa-heart text-xl group-hover:text-amber-600 transition-colors"></i>
+                        <span id="wishlist-badge" class="hidden absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900">0</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCartDrawer()" class="relative p-2.5 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-slate-800 rounded-2xl transition group" title="Корзина">
+                        <i class="fa-solid fa-basket-shopping text-xl group-hover:text-amber-600 transition-colors"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1 -right-1 bg-amber-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900">0</span>
+                    </button>
+
+                    <div class="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+                    <!-- Theme Toggle Switcher -->
+                    <button id="theme-toggle" class="p-2.5 rounded-2xl bg-amber-100/60 dark:bg-slate-800 text-amber-800 dark:text-amber-300 hover:ring-2 hover:ring-amber-400 transition-all flex items-center gap-2 text-sm font-medium">
+                        <i class="fa-solid fa-sun text-amber-500 dark:hidden"></i>
+                        <i class="fa-solid fa-moon text-amber-300 hidden dark:block"></i>
+                        <span class="hidden sm:inline text-xs" id="theme-label">Светлая</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="mobile-global-search" placeholder="Поиск книг, авторов..." 
+                        class="w-full pl-9 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border border-transparent rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APPLICATION CONTENT LAYOUT -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full flex flex-col lg:flex-row gap-8">
+
+        <!-- LEFT SIDEBAR / NAV & FILTERS PANEL -->
+        <aside id="sidebar" class="lg:w-64 flex-shrink-0 hidden lg:block space-y-6 bg-white dark:bg-slate-900/60 p-5 rounded-3xl border border-amber-100/80 dark:border-slate-800/80 h-fit sticky top-28 backdrop-blur-sm shadow-sm transition-all">
+            
+            <!-- Main Navigation Links -->
+            <div>
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Разделы</h3>
+                <nav class="space-y-1">
+                    <button onclick="showSection('catalog')" id="nav-catalog" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-400 transition">
+                        <i class="fa-solid fa-book-open w-5 text-center"></i> Каталог книг
+                    </button>
+                    <button onclick="showSection('wishlist')" id="nav-wishlist" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-heart w-5 text-center text-rose-500"></i> Избранное</span>
+                        <span id="nav-wishlist-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">0</span>
+                    </button>
+                    <button onclick="showSection('checkout')" id="nav-checkout" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-truck-fast w-5 text-center text-emerald-600"></i> Оформление</span>
+                    </button>
+                    <button onclick="showSection('publishers')" id="nav-publishers" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-building-columns w-5 text-center text-sky-600"></i> Издательства
+                    </button>
+                    <button onclick="showSection('delivery-info')" id="nav-delivery-info" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-map-location-dot w-5 text-center text-amber-600"></i> Доставка по РФ
+                    </button>
+                </nav>
+            </div>
+
+            <hr class="border-slate-100 dark:border-slate-800">
+
+            <!-- Filter by Status -->
+            <div>
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2 flex justify-between items-center">
+                    <span>Статус книги</span>
+                    <button onclick="resetFilters()" class="text-[11px] text-amber-600 dark:text-amber-400 hover:underline normal-case font-normal">Сбросить</button>
+                </h3>
+                <div class="space-y-2 text-sm">
+                    <label class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        <input type="checkbox" value="В наличии" class="filter-status rounded text-amber-600 focus:ring-amber-500 w-4 h-4" onchange="applyFilters()">
+                        <span class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> В наличии
+                        </span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        <input type="checkbox" value="Под заказ" class="filter-status rounded text-amber-600 focus:ring-amber-500 w-4 h-4" onchange="applyFilters()">
+                        <span class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Под заказ
+                        </span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        <input type="checkbox" value="Подарочные издания" class="filter-status rounded text-amber-600 focus:ring-amber-500 w-4 h-4" onchange="applyFilters()">
+                        <span class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                            <span class="w-2 h-2 rounded-full bg-purple-500"></span> Подарочные
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <hr class="border-slate-100 dark:border-slate-800">
+
+            <!-- Filter by Publisher -->
+            <div>
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Издательства РФ</h3>
+                <div class="space-y-2 text-sm">
+                    <label class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        <input type="checkbox" value="Эксмо" class="filter-publisher rounded text-amber-600 focus:ring-amber-500 w-4 h-4" onchange="applyFilters()">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium">Эксмо</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        <input type="checkbox" value="АСТ" class="filter-publisher rounded text-amber-600 focus:ring-amber-500 w-4 h-4" onchange="applyFilters()">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium">АСТ</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                        <input type="checkbox" value="Книжный Аутлет" class="filter-publisher rounded text-amber-600 focus:ring-amber-500 w-4 h-4" onchange="applyFilters()">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium">Книжный Аутлет</span>
+                    </label>
+                </div>
+            </div>
+
+            <hr class="border-slate-100 dark:border-slate-800">
+
+            <!-- Max Price Range Filter -->
+            <div>
+                <div class="flex justify-between items-center mb-2 px-2">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Макс. цена</h3>
+                    <span id="price-range-value" class="text-xs font-bold text-amber-600 dark:text-amber-400">10 000 ₽</span>
+                </div>
+                <input type="range" id="price-range" min="300" max="10000" step="100" value="10000" class="w-full accent-amber-600" oninput="updatePriceLabel(this.value)" onchange="applyFilters()">
+            </div>
+
+            <!-- Banner Box -->
+            <div class="bg-gradient-to-br from-amber-600 to-amber-800 rounded-2xl p-4 text-white text-xs shadow-md space-y-2">
+                <div class="font-bold flex items-center gap-1.5 text-sm">
+                    <i class="fa-solid fa-gift"></i> Подарочная карта
+                </div>
+                <p class="text-amber-100 opacity-90 leading-relaxed">
+                    Упакуем любую книгу в дизайнерскую крафтовую бумагу и вложим открытку со словами поздравления!
+                </p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 min-w-0">
+
+            <!-- SECTION: CATALOG SHOWCASE -->
+            <section id="section-catalog" class="space-y-6">
+
+                <!-- Hero Promotional Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-900 via-amber-800 to-slate-900 text-white p-6 sm:p-8 shadow-xl">
+                    <div class="absolute -right-10 -bottom-10 opacity-15 text-slate-100 text-9xl pointer-events-none">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <div class="relative z-10 max-w-xl space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/30 text-amber-300 text-xs font-semibold backdrop-blur-md border border-amber-400/30">
+                            <i class="fa-solid fa-sparkles"></i> Главная коллекция
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-bold font-serif-title leading-tight">
+                            Особенные книги для ваших близких с доставкой по России
+                        </h1>
+                        <p class="text-amber-100/80 text-sm leading-relaxed">
+                            Прямые поставки от ведущих издательств <b>Эксмо</b>, <b>АСТ</b> и специального проекта <b>Книжный Аутлет</b>. Элитные подарочные издания и книги под заказ.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Active Filters & Controls Bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-amber-100/60 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs text-slate-400 font-medium">Сортировка:</span>
+                        <select id="sort-select" onchange="applyFilters()" class="bg-slate-50 dark:bg-slate-800 text-xs font-medium rounded-xl border-none px-3 py-2 text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-amber-500">
+                            <option value="popular">По популярности</option>
+                            <option value="price-asc">По цене: сначала дешевле</option>
+                            <option value="price-desc">По цене: сначала дороже</option>
+                            <option value="rating">По рейтингу</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-500">
+                        <span id="items-count-label">Найдено: 0 книг</span>
+                        <div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-xl p-0.5">
+                            <button id="view-grid-btn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-slate-800 dark:text-amber-400">
+                                <i class="fa-solid fa-border-all"></i>
+                            </button>
+                            <button id="view-list-btn" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                <i class="fa-solid fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOOK GRID CONTAINER -->
+                <div id="books-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic rendering by JavaScript -->
+                </div>
+
+                <!-- Empty Search Filter State -->
+                <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 p-8 space-y-4">
+                    <div class="w-16 h-16 bg-amber-100 dark:bg-slate-800 text-amber-600 rounded-full flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <h3 class="text-lg font-bold">Книги не найдены</h3>
+                    <p class="text-slate-500 text-sm max-w-md mx-auto">Попробуйте изменить параметры фильтрации или поисковый запрос.</p>
+                    <button onclick="resetFilters()" class="px-5 py-2.5 bg-amber-600 text-white rounded-xl text-sm font-semibold hover:bg-amber-700 transition">
+                        Сбросить фильтры
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION: WISHLIST SHOWCASE -->
+            <section id="section-wishlist" class="hidden space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold font-serif-title">Моё Избранное</h2>
+                        <p class="text-slate-500 text-sm">Отложенные книги для будущих покупок или подарков</p>
+                    </div>
+                    <button onclick="showSection('catalog')" class="text-sm text-amber-600 font-semibold hover:underline">
+                        <i class="fa-solid fa-arrow-left"></i> Назад в каталог
+                    </button>
+                </div>
+                <div id="wishlist-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated by JS -->
+                </div>
+                <div id="wishlist-empty" class="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl p-8 space-y-4">
+                    <i class="fa-regular fa-heart text-5xl text-slate-300"></i>
+                    <h3 class="text-lg font-bold">Ваш список избранного пуст</h3>
+                    <p class="text-slate-500 text-sm">Нажмите на сердечко на карточке книги, чтобы сохранить её здесь.</p>
+                    <button onclick="showSection('catalog')" class="px-5 py-2.5 bg-amber-600 text-white rounded-xl text-sm font-semibold hover:bg-amber-700 transition">
+                        Перейти к выбору книг
+                    </button>
+                </div>
+            </section>
+
+            <!-- SECTION: CHECKOUT FORM (РФ ONLY) -->
+            <section id="section-checkout" class="hidden space-y-6">
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <h2 class="text-2xl font-bold font-serif-title">Оформление заказа (Доставка по РФ)</h2>
+                    <p class="text-slate-500 text-sm">Заполните контактные данные и удобный способ получения</p>
+                </div>
+
+                <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Left Column: Order Form Inputs -->
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- 1. Contact Information -->
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-4">
+                            <h3 class="text-base font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
+                                <span class="w-7 h-7 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 text-xs flex items-center justify-center font-bold">1</span>
+                                Контактная информация
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">ФИО получателя *</label>
+                                    <input type="text" required placeholder="Иванов Иван Иванович" 
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Телефон в РФ *</label>
+                                    <input type="tel" required placeholder="+7 (999) 000-00-00" pattern="[\+]\d{1}\s[\(]\d{3}[\)]\s\d{3}[\-]\d{2}[\-]\d{2}" id="phone-input"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Электронная почта (для чека и трека) *</label>
+                                    <input type="email" required placeholder="example@mail.ru" 
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Address & Delivery Method in Russia -->
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-4">
+                            <h3 class="text-base font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
+                                <span class="w-7 h-7 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 text-xs flex items-center justify-center font-bold">2</span>
+                                Доставка по РФ
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Город/Населенный пункт РФ *</label>
+                                    <select id="city-select" onchange="recalculateTotals()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                                        <option value="moscow">Москва (1-2 дня)</option>
+                                        <option value="spb">Санкт-Петербург (1-2 дня)</option>
+                                        <option value="kazan">Казань (2-3 дня)</option>
+                                        <option value="ekb">Екатеринбург (3-4 дня)</option>
+                                        <option value="nsk">Новосибирск (4-5 дней)</option>
+                                        <option value="other">Другой город РФ (Почта/СДЭК)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Индекс / Почтовый код</label>
+                                    <input type="text" placeholder="101000" maxlength="6" 
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Адрес (улица, дом, квартира / ПВЗ) *</label>
+                                    <input type="text" required placeholder="ул. Тверская, д. 12, кв. 4" 
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <label class="block text-xs font-semibold text-slate-500 mb-2">Служба доставки</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="delivery-option-label relative border border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 p-3 rounded-2xl cursor-pointer flex flex-col justify-between hover:border-amber-500 transition">
+                                        <input type="radio" name="delivery_method" value="cdek" checked onchange="recalculateTotals()" class="sr-only">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <i class="fa-solid fa-box text-emerald-600 text-lg"></i>
+                                            <span class="text-xs font-bold text-amber-700 dark:text-amber-400">СДЭК ПВЗ</span>
+                                        </div>
+                                        <span class="text-[11px] text-slate-500">До пункта выдачи</span>
+                                        <span class="text-xs font-bold mt-1">350 ₽</span>
+                                    </label>
+
+                                    <label class="delivery-option-label relative border border-slate-200 dark:border-slate-800 p-3 rounded-2xl cursor-pointer flex flex-col justify-between hover:border-amber-500 transition">
+                                        <input type="radio" name="delivery_method" value="post" onchange="recalculateTotals()" class="sr-only">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <i class="fa-solid fa-envelope text-blue-600 text-lg"></i>
+                                            <span class="text-xs font-bold">Почта России</span>
+                                        </div>
+                                        <span class="text-[11px] text-slate-500">По всей территории РФ</span>
+                                        <span class="text-xs font-bold mt-1">290 ₽</span>
+                                    </label>
+
+                                    <label class="delivery-option-label relative border border-slate-200 dark:border-slate-800 p-3 rounded-2xl cursor-pointer flex flex-col justify-between hover:border-amber-500 transition">
+                                        <input type="radio" name="delivery_method" value="courier" onchange="recalculateTotals()" class="sr-only">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <i class="fa-solid fa-person-walking-luggage text-amber-600 text-lg"></i>
+                                            <span class="text-xs font-bold">Курьер</span>
+                                        </div>
+                                        <span class="text-[11px] text-slate-500">До двери</span>
+                                        <span class="text-xs font-bold mt-1">490 ₽</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Gift Packaging Option -->
+                        <div class="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-slate-900 dark:to-amber-950/30 p-6 rounded-3xl border border-amber-200 dark:border-amber-900/50 shadow-sm space-y-4">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-gift"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm">Подарочное оформление (+350 ₽)</h4>
+                                        <p class="text-xs text-slate-500">Дизайнерская бумага + фирменная лента + открытка</p>
+                                    </div>
+                                </div>
+                                <input type="checkbox" id="gift-wrap-checkbox" onchange="toggleGiftDetails()" class="w-5 h-5 accent-amber-600 rounded cursor-pointer mt-1">
+                            </div>
+
+                            <div id="gift-details-field" class="hidden pt-3 border-t border-amber-200/60 dark:border-slate-800 space-y-3">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                                    Текст поздравления на открытке (ручная подпись)
+                                </label>
+                                <textarea id="gift-card-text" rows="2" placeholder="Напишите самые теплые пожелания..." 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-amber-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 4. Payment Methods in Russia -->
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-4">
+                            <h3 class="text-base font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100">
+                                <span class="w-7 h-7 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 text-xs flex items-center justify-center font-bold">3</span>
+                                Способ оплаты
+                            </h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <label class="payment-option-label border border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 p-3 rounded-2xl cursor-pointer text-center hover:border-amber-500 transition">
+                                    <input type="radio" name="payment_method" value="sbp" checked class="sr-only">
+                                    <i class="fa-solid fa-qrcode text-emerald-600 text-2xl block mb-1"></i>
+                                    <span class="text-xs font-bold block">СБП</span>
+                                    <span class="text-[10px] text-slate-400">QR-код</span>
+                                </label>
+                                <label class="payment-option-label border border-slate-200 dark:border-slate-800 p-3 rounded-2xl cursor-pointer text-center hover:border-amber-500 transition">
+                                    <input type="radio" name="payment_method" value="mir" class="sr-only">
+                                    <i class="fa-solid fa-credit-card text-emerald-700 text-2xl block mb-1"></i>
+                                    <span class="text-xs font-bold block">Карта МИР</span>
+                                    <span class="text-[10px] text-slate-400">РФ карты</span>
+                                </label>
+                                <label class="payment-option-label border border-slate-200 dark:border-slate-800 p-3 rounded-2xl cursor-pointer text-center hover:border-amber-500 transition">
+                                    <input type="radio" name="payment_method" value="sberpay" class="sr-only">
+                                    <i class="fa-solid fa-mobile-screen-button text-emerald-500 text-2xl block mb-1"></i>
+                                    <span class="text-xs font-bold block">SberPay</span>
+                                    <span class="text-[10px] text-slate-400">В 1 клик</span>
+                                </label>
+                                <label class="payment-option-label border border-slate-200 dark:border-slate-800 p-3 rounded-2xl cursor-pointer text-center hover:border-amber-500 transition">
+                                    <input type="radio" name="payment_method" value="cod" class="sr-only">
+                                    <i class="fa-solid fa-hand-holding-dollar text-amber-600 text-2xl block mb-1"></i>
+                                    <span class="text-xs font-bold block">При получении</span>
+                                    <span class="text-[10px] text-slate-400">В ПВЗ</span>
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Order Summary Calculation -->
+                    <div class="space-y-6">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm sticky top-28 space-y-4">
+                            <h3 class="text-lg font-bold border-b border-slate-100 dark:border-slate-800 pb-3">Ваш заказ</h3>
+
+                            <div id="checkout-items-mini-list" class="space-y-3 max-h-60 overflow-y-auto custom-scrollbar pr-1">
+                                <!-- Populated dynamically -->
+                            </div>
+
+                            <hr class="border-slate-100 dark:border-slate-800">
+
+                            <!-- Calculation rows -->
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                                    <span>Товары (<span id="checkout-summary-qty">0</span> шт.)</span>
+                                    <span id="checkout-summary-subtotal" class="font-medium">0 ₽</span>
+                                </div>
+                                <div class="flex justify-between text-slate-600 dark:text-slate-400">
+                                    <span>Доставка</span>
+                                    <span id="checkout-summary-delivery" class="font-medium">350 ₽</span>
+                                </div>
+                                <div id="checkout-gift-row" class="hidden flex justify-between text-amber-600 font-medium">
+                                    <span>Подарочная упаковка</span>
+                                    <span>+350 ₽</span>
+                                </div>
+                                <div class="flex justify-between text-emerald-600 dark:text-emerald-400 font-medium text-xs">
+                                    <span>Бесплатная доставка от 3000 ₽</span>
+                                    <span id="free-delivery-badge">Применено</span>
+                                </div>
+                            </div>
+
+                            <hr class="border-slate-100 dark:border-slate-800">
+
+                            <div class="flex justify-between items-baseline">
+                                <span class="font-bold text-lg">К оплате:</span>
+                                <span id="checkout-summary-final" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-serif-title">0 ₽</span>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-bold rounded-2xl shadow-lg shadow-amber-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-lock text-sm"></i> Подтвердить и оплатить
+                            </button>
+
+                            <p class="text-[11px] text-slate-400 text-center leading-tight">
+                                Нажимая кнопку, вы соглашаетесь с правилами продажи и обработки персональных данных в РФ.
+                            </p>
+                        </div>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- SECTION: PUBLISHERS INFO -->
+            <section id="section-publishers" class="hidden space-y-6">
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <h2 class="text-2xl font-bold font-serif-title">Издательства-партнеры</h2>
+                    <p class="text-slate-500 text-sm">Мы работаем напрямую с крупнейшими книжными домами России</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Publisher 1 -->
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xl">
+                            Э
+                        </div>
+                        <h3 class="text-xl font-bold">Издательство «Эксмо»</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">
+                            Лидер книжного рынка России. Художественная литература, нон-фикшн, мировой бестселлер и подарочные фолианты.
+                        </p>
+                        <button onclick="filterByPublisher('Эксмо')" class="text-xs font-bold text-amber-600 hover:underline">
+                            Смотреть книги Эксмо &rarr;
+                        </button>
+                    </div>
+
+                    <!-- Publisher 2 -->
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-xl">
+                            А
+                        </div>
+                        <h3 class="text-xl font-bold">Издательская группа «АСТ»</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">
+                            Легендарная классика, эксклюзивные переводы, фэнтези и детская литература в коллекционном переплете.
+                        </p>
+                        <button onclick="filterByPublisher('АСТ')" class="text-xs font-bold text-amber-600 hover:underline">
+                            Смотреть книги АСТ &rarr;
+                        </button>
+                    </div>
+
+                    <!-- Publisher 3 -->
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xl">
+                            КА
+                        </div>
+                        <h3 class="text-xl font-bold">«Книжный Аутлет»</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">
+                            Специальный проект редких иллюстрированных изданий, ограниченных тиражей и распродаж шедевров по выгодным ценам.
+                        </p>
+                        <button onclick="filterByPublisher('Книжный Аутлет')" class="text-xs font-bold text-amber-600 hover:underline">
+                            Смотреть книги Книжного Аутлета &rarr;
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: DELIVERY INFO -->
+            <section id="section-delivery-info" class="hidden space-y-6">
+                <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <h2 class="text-2xl font-bold font-serif-title">Доставка по Российской Федерации</h2>
+                    <p class="text-slate-500 text-sm">Оперативная доставка книг в любой регион РФ</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Сроки и география</h3>
+                        <ul class="text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                            <li>• <b>Москва и СПб:</b> 1-2 рабочих дня</li>
+                            <li>• <b>Центральная Россия:</b> 2-3 дня</li>
+                            <li>• <b>Урал и Сибирь:</b> 3-5 дней</li>
+                            <li>• <b>Дальний Восток:</b> 5-7 дней (Авиа Почта)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-amber-100 dark:border-slate-800 shadow-sm space-y-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <h3 class="text-lg font-bold">Упаковка и гарантия</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Каждая книга оборачивается в многослойную пупырчатую пленку и плотный картон. Подарочные издания дополнительно защищены жестким уголковым каркасом для идеальной сохранности переплета.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SLIDE-OVER CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
+        <!-- Backdrop Overlay -->
+        <div id="cart-backdrop" onclick="toggleCartDrawer()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+
+        <div id="cart-panel" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 pointer-events-auto border-l border-amber-100 dark:border-slate-800">
+            
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping text-amber-600 text-xl"></i>
+                    <h3 class="font-bold text-lg">Корзина покупок</h3>
+                    <span id="cart-drawer-count" class="text-xs bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-400 font-bold px-2.5 py-0.5 rounded-full">0</span>
+                </div>
+                <button onclick="toggleCartDrawer()" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-drawer-items" class="flex-1 overflow-y-auto py-4 space-y-4 custom-scrollbar divide-y divide-slate-100 dark:divide-slate-800">
+                <!-- Items populated dynamically -->
+            </div>
+
+            <!-- Empty Cart Drawer State -->
+            <div id="cart-drawer-empty" class="hidden my-auto text-center space-y-3 py-8">
+                <i class="fa-solid fa-cart-flatbed text-5xl text-slate-300"></i>
+                <p class="text-slate-500 font-medium text-sm">Ваша корзина пуста</p>
+                <button onclick="toggleCartDrawer(); showSection('catalog');" class="text-xs font-bold text-amber-600 hover:underline">
+                    Перейти к выбору книг
+                </button>
+            </div>
+
+            <!-- Drawer Footer Summary -->
+            <div id="cart-drawer-footer" class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500 text-sm">Предварительный итог:</span>
+                    <span id="cart-drawer-total" class="font-bold text-xl font-serif-title text-slate-900 dark:text-amber-400">0 ₽</span>
+                </div>
+                <button onclick="toggleCartDrawer(); showSection('checkout');" class="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                    Оформить заказ по РФ <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOK DETAILS MODAL -->
+    <div id="book-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div onclick="closeBookModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        
+        <div class="relative bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-amber-100 dark:border-slate-800 z-10 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeBookModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div id="modal-content" class="grid grid-cols-1 sm:grid-cols-5 gap-6">
+                <!-- Modal content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS ORDER RECEIPT MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-md"></div>
+        <div class="relative bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-amber-100 dark:border-slate-800 z-10 text-center space-y-5">
+            <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            
+            <h3 class="text-2xl font-bold font-serif-title">Заказ успешно оформлен!</h3>
+            <p class="text-sm text-slate-500">Номер вашего заказа в единой базе РФ:</p>
+            
+            <div class="bg-amber-50 dark:bg-slate-800 p-4 rounded-2xl border border-amber-200/60 dark:border-slate-700">
+                <span id="order-id-display" class="text-2xl font-mono font-extrabold text-amber-700 dark:text-amber-400">#IVP-84920</span>
+            </div>
+
+            <div class="text-xs text-slate-500 space-y-1 text-left bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl">
+                <p>• Чек с деталями отправлен на ваш Email</p>
+                <p>• Трек-номер СДЭК / Почты России придет в SMS</p>
+                <p>• Менеджер свяжется для подтверждения при необходимости</p>
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-2xl shadow-md transition">
+                Вернуться в каталог
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // BOOK DATABASE (Publishers: Эксмо, АСТ, Книжный Аутлет)
+        const BOOKS_DATA = [
+            {
+                id: 1,
+                title: "Мастер и Маргарита",
+                author: "Михаил Булгаков",
+                publisher: "Эксмо",
+                status: "Подарочные издания",
+                price: 2450,
+                rating: 4.9,
+                reviews: 128,
+                genre: "Классика",
+                cover: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop&q=80",
+                description: "Роскошное подарочное издание великого романа Михаила Булгакова в тисненом переплете с шелковой лентой-ляссе и уникальными иллюстрациями.",
+                pages: 512,
+                binding: "Твердый кожаный переплет",
+                isbn: "978-5-699-12345-6",
+                year: 2024
+            },
+            {
+                id: 2,
+                title: "Преступление и наказание",
+                author: "Фёдор Достоевский",
+                publisher: "АСТ",
+                status: "В наличии",
+                price: 890,
+                rating: 4.8,
+                reviews: 94,
+                genre: "Классика",
+                cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500&auto=format&fit=crop&q=80",
+                description: "Глубокий психоаналитический роман о грехе, искуплении и человеческой душe в классической серии АСТ.",
+                pages: 672,
+                binding: "Твердый",
+                isbn: "978-5-17-098765-4",
+                year: 2023
+            },
+            {
+                id: 3,
+                title: "Граф Монте-Кристо (В 2-х томах)",
+                author: "Александр Дюма",
+                publisher: "Книжный Аутлет",
+                status: "Подарочные издания",
+                price: 4900,
+                rating: 5.0,
+                reviews: 67,
+                genre: "Приключения",
+                cover: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500&auto=format&fit=crop&q=80",
+                description: "Коллекционный комплект из 2 томов на суперобложке. Специальный релиз от Книжного Аутлета по эксклюзивной цене.",
+                pages: 1240,
+                binding: "Подарочный короб + Твердый переплет",
+                isbn: "978-5-900-98712-0",
+                year: 2024
+            },
+            {
+                id: 4,
+                title: "Евгений Онегин. Иллюстрированный фолиант",
+                author: "Александр Пушкин",
+                publisher: "Эксмо",
+                status: "Подарочные издания",
+                price: 3200,
+                rating: 4.9,
+                reviews: 52,
+                genre: "Поэзия",
+                cover: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=500&auto=format&fit=crop&q=80",
+                description: "Поэтический шедевр с историческими репродукциями и гравюрами XIX века. Прекрасный выбор для личной библиотеки или высокого подарка.",
+                pages: 380,
+                binding: "Твердый с золотым тиснением",
+                isbn: "978-5-699-44556-1",
+                year: 2024
+            },
+            {
+                id: 5,
+                title: "Дюна",
+                author: "Фрэнк Герберт",
+                publisher: "АСТ",
+                status: "В наличии",
+                price: 1150,
+                rating: 4.7,
+                reviews: 210,
+                genre: "Фантастика",
+                cover: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=500&auto=format&fit=crop&q=80",
+                description: "Культовая научно-фантастическая эпопея о песчаной планете Арракис, интригах Великих Домов и судьбе Пола Атрейдеса.",
+                pages: 704,
+                binding: "Твердый",
+                isbn: "978-5-17-111223-9",
+                year: 2023
+            },
+            {
+                id: 6,
+                title: "Темные аллеи",
+                author: "Иван Бунин",
+                publisher: "Книжный Аутлет",
+                status: "Под заказ",
+                price: 1450,
+                rating: 4.8,
+                reviews: 43,
+                genre: "Проза",
+                cover: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&auto=format&fit=crop&q=80",
+                description: "Самый знаменитый цикл рассказов о любви в русской литературе XX века. Редкий тираж по спецзаказу.",
+                pages: 320,
+                binding: "Суперобложка",
+                isbn: "978-5-911-33445-8",
+                year: 2022
+            },
+            {
+                id: 7,
+                title: "Атлант расправил плечи (Комплект)",
+                author: "Айн Рэнд",
+                publisher: "Эксмо",
+                status: "В наличии",
+                price: 2890,
+                rating: 4.6,
+                reviews: 310,
+                genre: "Бизнес / Философия",
+                cover: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=500&auto=format&fit=crop&q=80",
+                description: "Монументальный роман-антиутопия, ставший бестселлером для миллиона предпринимателей по всему миру.",
+                pages: 1392,
+                binding: "Твердый (3 книги)",
+                isbn: "978-5-699-88771-0",
+                year: 2023
+            },
+            {
+                id: 8,
+                title: "Хроники Нарнии",
+                author: "Клайв С. Льюис",
+                publisher: "АСТ",
+                status: "Под заказ",
+                price: 2100,
+                rating: 4.9,
+                reviews: 156,
+                genre: "Фэнтези",
+                cover: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=500&auto=format&fit=crop&q=80",
+                description: "Полное собрание из 7 повестей о волшебной стране Нарнии в едином томе с оригинальными иллюстрациями.",
+                pages: 928,
+                binding: "Твердый",
+                isbn: "978-5-17-055441-0",
+                year: 2023
+            }
+        ];
+
+        // APPLICATION STATE
+        let cart = [];
+        let wishlist = [];
+        let currentViewMode = 'grid'; // 'grid' | 'list'
+        let currentSection = 'catalog';
+
+        // DOM ELEMENTS INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderBooks();
+            setupSearchAutocomplete();
+            setupPhoneMask();
+        });
+
+        // THEME MANAGEMENT (Light / Dark)
+        function initTheme() {
+            const isDark = localStorage.getItem('theme') === 'dark' || 
+                (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+                document.getElementById('theme-label').textContent = 'Тёмная';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+                document.getElementById('theme-label').textContent = 'Светлая';
+            }
+
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const html = document.documentElement;
+                if (html.classList.contains('dark')) {
+                    html.classList.remove('dark');
+                    html.classList.add('light');
+                    localStorage.setItem('theme', 'light');
+                    document.getElementById('theme-label').textContent = 'Светлая';
+                } else {
+                    html.classList.add('dark');
+                    html.classList.remove('light');
+                    localStorage.setItem('theme', 'dark');
+                    document.getElementById('theme-label').textContent = 'Тёмная';
+                }
+            });
+        }
+
+        // NAVIGATION SECTION SWITCHING
+        function showSection(sectionId) {
+            currentSection = sectionId;
+            const sections = ['catalog', 'wishlist', 'checkout', 'publishers', 'delivery-info'];
+            
+            sections.forEach(sec => {
+                const el = document.getElementById(`section-${sec}`);
+                if (el) {
+                    if (sec === sectionId) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Update Active Nav Link
+            sections.forEach(sec => {
+                const navEl = document.getElementById(`nav-${sec}`);
+                if (navEl) {
+                    if (sec === sectionId) {
+                        navEl.className = "w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm text-amber-700 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-400 transition";
+                    } else {
+                        navEl.className = "w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition";
+                    }
+                }
+            });
+
+            if (sectionId === 'wishlist') {
+                renderWishlist();
+            } else if (sectionId === 'checkout') {
+                renderCheckoutSummary();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // PRICE RANGE LABEL UPDATE
+        function updatePriceLabel(val) {
+            document.getElementById('price-range-value').textContent = parseInt(val).toLocaleString('ru-RU') + ' ₽';
+        }
+
+        // FILTER BOOKS LOGIC
+        function getFilteredBooks() {
+            const searchQuery = document.getElementById('global-search').value.toLowerCase().trim();
+            const maxPrice = parseInt(document.getElementById('price-range').value);
+            const sortVal = document.getElementById('sort-select').value;
+
+            // Checked Statuses
+            const statusInputs = Array.from(document.querySelectorAll('.filter-status:checked')).map(i => i.value);
+            // Checked Publishers
+            const publisherInputs = Array.from(document.querySelectorAll('.filter-publisher:checked')).map(i => i.value);
+
+            let filtered = BOOKS_DATA.filter(book => {
+                // Search filter
+                const matchesSearch = !searchQuery || 
+                    book.title.toLowerCase().includes(searchQuery) ||
+                    book.author.toLowerCase().includes(searchQuery) ||
+                    book.publisher.toLowerCase().includes(searchQuery) ||
+                    book.genre.toLowerCase().includes(searchQuery) ||
+                    book.isbn.includes(searchQuery);
+
+                // Price filter
+                const matchesPrice = book.price <= maxPrice;
+
+                // Status filter
+                const matchesStatus = statusInputs.length === 0 || statusInputs.includes(book.status);
+
+                // Publisher filter
+                const matchesPublisher = publisherInputs.length === 0 || publisherInputs.includes(book.publisher);
+
+                return matchesSearch && matchesPrice && matchesStatus && matchesPublisher;
+            });
+
+            // Sorting
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            return filtered;
+        }
+
+        function applyFilters() {
+            renderBooks();
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('.filter-status, .filter-publisher').forEach(cb => cb.checked = false);
+            document.getElementById('price-range').value = 10000;
+            updatePriceLabel(10000);
+            document.getElementById('global-search').value = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderBooks();
+        }
+
+        // RENDER BOOK Showcase GRID / LIST
+        function renderBooks() {
+            const container = document.getElementById('books-container');
+            const emptyState = document.getElementById('empty-state');
+            const filtered = getFilteredBooks();
+
+            document.getElementById('items-count-label').textContent = `Найдено: ${filtered.length} книг`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            if (currentViewMode === 'list') {
+                container.className = "space-y-4";
+            } else {
+                container.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
+            }
+
+            container.innerHTML = filtered.map(book => {
+                const isWish = wishlist.some(w => w.id === book.id);
+                
+                // Status Badge Color
+                let statusBadge = '';
+                if (book.status === 'В наличии') {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> В наличии</span>`;
+                } else if (book.status === 'Под заказ') {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Под заказ</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 flex items-center gap-1"><i class="fa-solid fa-gift text-[10px]"></i> Подарочное</span>`;
+                }
+
+                if (currentViewMode === 'list') {
+                    return `
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 border border-amber-100/80 dark:border-slate-800 book-card-shadow flex flex-col sm:flex-row gap-5 items-center hover:border-amber-300 dark:hover:border-amber-700 transition">
+                            <img src="${book.cover}" alt="${book.title}" class="w-28 h-36 object-cover rounded-2xl flex-shrink-0 cursor-pointer" onclick="openBookModal(${book.id})">
+                            <div class="flex-1 space-y-2 text-center sm:text-left">
+                                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                    ${statusBadge}
+                                    <span class="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-400">${book.publisher}</span>
+                                </div>
+                                <h3 class="font-bold text-lg font-serif-title hover:text-amber-600 cursor-pointer" onclick="openBookModal(${book.id})">${book.title}</h3>
+                                <p class="text-xs text-slate-500">${book.author} • <i class="fa-solid fa-star text-amber-400"></i> ${book.rating} (${book.reviews} отзывов)</p>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">${book.description}</p>
+                            </div>
+                            <div class="sm:text-right space-y-3 flex flex-col items-center sm:items-end flex-shrink-0">
+                                <span class="text-2xl font-extrabold text-amber-700 dark:text-amber-400 font-serif-title">${book.price.toLocaleString('ru-RU')} ₽</span>
+                                <div class="flex gap-2">
+                                    <button onclick="toggleWishlist(${book.id})" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-rose-400 text-slate-400 hover:text-rose-500 transition">
+                                        <i class="${isWish ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart"></i>
+                                    </button>
+                                    <button onclick="addToCart(${book.id})" class="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold text-xs flex items-center gap-2 transition">
+                                        <i class="fa-solid fa-basket-shopping"></i> В корзину
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-amber-100/80 dark:border-slate-800 book-card-shadow flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 transition group">
+                        <div class="space-y-4">
+                            <!-- Image container with badge -->
+                            <div class="relative overflow-hidden rounded-2xl bg-amber-50 dark:bg-slate-800 h-64 flex items-center justify-center cursor-pointer" onclick="openBookModal(${book.id})">
+                                <img src="${book.cover}" alt="${book.title}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500">
+                                <div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+                                    ${statusBadge}
+                                </div>
+                                <button onclick="event.stopPropagation(); toggleWishlist(${book.id})" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md flex items-center justify-center text-slate-400 hover:text-rose-500 shadow-md transition">
+                                    <i class="${isWish ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart text-sm"></i>
+                                </button>
+                                <span class="absolute bottom-3 right-3 text-[10px] font-bold px-2 py-1 bg-slate-900/80 text-white rounded-lg backdrop-blur-md">
+                                    ${book.publisher}
+                                </span>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center gap-1.5 text-xs text-amber-500 mb-1">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span class="font-bold text-slate-800 dark:text-slate-200">${book.rating}</span>
+                                    <span class="text-slate-400">(${book.reviews})</span>
+                                    <span class="text-slate-300 dark:text-slate-700">•</span>
+                                    <span class="text-slate-500">${book.genre}</span>
+                                </div>
+                                <h3 class="font-bold text-base font-serif-title text-slate-900 dark:text-slate-100 line-clamp-1 group-hover:text-amber-600 transition cursor-pointer" onclick="openBookModal(${book.id})">
+                                    ${book.title}
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-0.5">${book.author}</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block leading-tight">Цена в РФ</span>
+                                <span class="text-xl font-extrabold text-amber-700 dark:text-amber-400 font-serif-title">${book.price.toLocaleString('ru-RU')} ₽</span>
+                            </div>
+                            <button onclick="addToCart(${book.id})" class="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white rounded-xl font-semibold text-xs flex items-center gap-2 shadow-md shadow-amber-600/20 transition">
+                                <i class="fa-solid fa-basket-shopping"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            document.getElementById('view-grid-btn').className = mode === 'grid' 
+                ? "p-1.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-slate-800 dark:text-amber-400"
+                : "p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200";
+            
+            document.getElementById('view-list-btn').className = mode === 'list'
+                ? "p-1.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-slate-800 dark:text-amber-400"
+                : "p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200";
+
+            renderBooks();
+        }
+
+        // SEARCH AUTOCOMPLETE LOGIC
+        function setupSearchAutocomplete() {
+            const searchInput = document.getElementById('global-search');
+            const clearBtn = document.getElementById('clear-search');
+            const dropdown = document.getElementById('search-dropdown');
+            const resultsList = document.getElementById('search-results-list');
+
+            searchInput.addEventListener('input', (e) => {
+                const val = e.target.value.toLowerCase().trim();
+                if (val.length > 0) {
+                    clearBtn.classList.remove('hidden');
+                    const matches = BOOKS_DATA.filter(b => 
+                        b.title.toLowerCase().includes(val) || 
+                        b.author.toLowerCase().includes(val) ||
+                        b.publisher.toLowerCase().includes(val)
+                    );
+
+                    if (matches.length > 0) {
+                        resultsList.innerHTML = matches.map(b => `
+                            <div onclick="openBookModal(${b.id}); closeSearchDropdown();" class="p-2.5 hover:bg-amber-50 dark:hover:bg-slate-800 cursor-pointer rounded-xl flex items-center gap-3 transition">
+                                <img src="${b.cover}" class="w-10 h-12 object-cover rounded-lg">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${b.title}</h4>
+                                    <p class="text-[11px] text-slate-400 truncate">${b.author} • ${b.publisher}</p>
+                                </div>
+                                <span class="text-xs font-bold text-amber-600 dark:text-amber-400">${b.price} ₽</span>
+                            </div>
+                        `).join('');
+                        dropdown.classList.remove('hidden');
+                    } else {
+                        resultsList.innerHTML = `<p class="p-4 text-xs text-center text-slate-400">Ничего не найдено</p>`;
+                        dropdown.classList.remove('hidden');
+                    }
+                } else {
+                    clearBtn.classList.add('hidden');
+                    dropdown.classList.add('hidden');
+                }
+                applyFilters();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                clearBtn.classList.add('hidden');
+                dropdown.classList.add('hidden');
+                applyFilters();
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                }
+            });
+        }
+
+        function closeSearchDropdown() {
+            document.getElementById('search-dropdown').classList.add('hidden');
+        }
+
+        // CART DRAWER & OPERATIONS
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const panel = document.getElementById('cart-panel');
+            
+            if (drawer.classList.contains('opacity-0')) {
+                drawer.classList.remove('pointer-events-none', 'opacity-0');
+                panel.classList.remove('translate-x-full');
+                renderCartDrawer();
+            } else {
+                panel.classList.add('translate-x-full');
+                drawer.classList.add('opacity-0');
+                setTimeout(() => {
+                    drawer.classList.add('pointer-events-none');
+                }, 300);
+            }
+        }
+
+        function addToCart(bookId) {
+            const book = BOOKS_DATA.find(b => b.id === bookId);
+            if (!book) return;
+
+            const existing = cart.find(item => item.id === bookId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ ...book, quantity: 1 });
+            }
+
+            updateBadges();
+            renderCartDrawer();
+            
+            // Show Drawer on Add
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('opacity-0')) {
+                toggleCartDrawer();
+            }
+        }
+
+        function updateQuantity(bookId, delta) {
+            const item = cart.find(i => i.id === bookId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== bookId);
+            }
+
+            updateBadges();
+            renderCartDrawer();
+            if (currentSection === 'checkout') renderCheckoutSummary();
+        }
+
+        function removeFromCart(bookId) {
+            cart = cart.filter(i => i.id !== bookId);
+            updateBadges();
+            renderCartDrawer();
+            if (currentSection === 'checkout') renderCheckoutSummary();
+        }
+
+        function renderCartDrawer() {
+            const itemsContainer = document.getElementById('cart-drawer-items');
+            const emptyState = document.getElementById('cart-drawer-empty');
+            const footer = document.getElementById('cart-drawer-footer');
+
+            document.getElementById('cart-drawer-count').textContent = cart.reduce((a, b) => a + b.quantity, 0);
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                footer.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            footer.classList.remove('hidden');
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="pt-3 flex items-center gap-3">
+                    <img src="${item.cover}" class="w-14 h-18 object-cover rounded-xl flex-shrink-0">
+                    <div class="flex-1 min-w-0 space-y-1">
+                        <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${item.title}</h4>
+                        <p class="text-[11px] text-slate-400">${item.publisher}</p>
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-400">${item.price.toLocaleString('ru-RU')} ₽</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-xl p-1">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-xs text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 rounded-lg">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-xs text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 rounded-lg">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-slate-300 hover:text-rose-500 p-1">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cart-drawer-total').textContent = subtotal.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        // WISHLIST LOGIC
+        function toggleWishlist(bookId) {
+            const index = wishlist.findIndex(w => w.id === bookId);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+            } else {
+                const book = BOOKS_DATA.find(b => b.id === bookId);
+                if (book) wishlist.push(book);
+            }
+            updateBadges();
+            renderBooks();
+            if (currentSection === 'wishlist') renderWishlist();
+        }
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-container');
+            const emptyState = document.getElementById('wishlist-empty');
+
+            if (wishlist.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = wishlist.map(book => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-amber-100/80 dark:border-slate-800 book-card-shadow flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <img src="${book.cover}" class="w-full h-52 object-cover rounded-2xl">
+                        <h3 class="font-bold text-base font-serif-title">${book.title}</h3>
+                        <p class="text-xs text-slate-500">${book.author} • ${book.publisher}</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-lg font-bold text-amber-600">${book.price.toLocaleString('ru-RU')} ₽</span>
+                        <div class="flex gap-2">
+                            <button onclick="toggleWishlist(${book.id})" class="p-2 text-rose-500 hover:bg-rose-50 rounded-xl">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <button onclick="addToCart(${book.id})" class="px-3 py-2 bg-amber-600 text-white rounded-xl text-xs font-bold">
+                                В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateBadges() {
+            const cartTotalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartBadge = document.getElementById('cart-badge');
+            
+            if (cartTotalQty > 0) {
+                cartBadge.textContent = cartTotalQty;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            const wishBadge = document.getElementById('wishlist-badge');
+            const navWishCount = document.getElementById('nav-wishlist-count');
+            
+            if (wishlist.length > 0) {
+                wishBadge.textContent = wishlist.length;
+                wishBadge.classList.remove('hidden');
+                navWishCount.textContent = wishlist.length;
+            } else {
+                wishBadge.classList.add('hidden');
+                navWishCount.textContent = '0';
+            }
+        }
+
+        // BOOK MODAL QUICKVIEW
+        function openBookModal(bookId) {
+            const book = BOOKS_DATA.find(b => b.id === bookId);
+            if (!book) return;
+
+            const modal = document.getElementById('book-modal');
+            const content = document.getElementById('modal-content');
+            const isWish = wishlist.some(w => w.id === book.id);
+
+            content.innerHTML = `
+                <div class="sm:col-span-2">
+                    <img src="${book.cover}" alt="${book.title}" class="w-full h-80 object-cover rounded-2xl shadow-md">
+                </div>
+                <div class="sm:col-span-3 space-y-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">${book.publisher}</span>
+                        <h2 class="text-2xl font-bold font-serif-title mt-1">${book.title}</h2>
+                        <p class="text-sm text-slate-500">${book.author}</p>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                            <i class="fa-solid fa-star text-amber-500"></i> ${book.rating} (${book.reviews} отзывов)
+                        </span>
+                        <span class="text-slate-400 text-xs">ISBN: ${book.isbn}</span>
+                    </div>
+
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${book.description}</p>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl space-y-1.5 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-400">Переплет:</span> <b>${book.binding}</b></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Количество страниц:</span> <b>${book.pages}</b></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Год издания:</span> <b>${book.year} г.</b></div>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <span class="text-2xl font-extrabold text-amber-700 dark:text-amber-400 font-serif-title">${book.price.toLocaleString('ru-RU')} ₽</span>
+                        <div class="flex gap-2">
+                            <button onclick="toggleWishlist(${book.id}); openBookModal(${book.id});" class="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-rose-400">
+                                <i class="${isWish ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                            <button onclick="addToCart(${book.id}); closeBookModal();" class="px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-2xl font-bold text-xs flex items-center gap-2 shadow-md">
+                                <i class="fa-solid fa-basket-shopping"></i> Добавить в корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeBookModal() {
+            document.getElementById('book-modal').classList.add('hidden');
+        }
+
+        // CHECKOUT LOGIC & TOTALS RECALCULATION
+        function toggleGiftDetails() {
+            const cb = document.getElementById('gift-wrap-checkbox');
+            const field = document.getElementById('gift-details-field');
+            if (cb.checked) {
+                field.classList.remove('hidden');
+            } else {
+                field.classList.add('hidden');
+            }
+            recalculateTotals();
+        }
+
+        function renderCheckoutSummary() {
+            const container = document.getElementById('checkout-items-mini-list');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Корзина пуста. Добавьте книги для оформления.</p>`;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2 truncate max-w-[180px]">
+                            <img src="${item.cover}" class="w-8 h-10 object-cover rounded">
+                            <span class="font-medium truncate">${item.title}</span>
+                        </div>
+                        <span class="text-slate-500">${item.quantity} x ${item.price} ₽</span>
+                    </div>
+                `).join('');
+            }
+
+            recalculateTotals();
+        }
+
+        function recalculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const qty = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            // Selected delivery
+            const selectedDelivery = document.querySelector('input[name="delivery_method"]:checked')?.value || 'cdek';
+            let deliveryCost = 350;
+            if (selectedDelivery === 'post') deliveryCost = 290;
+            if (selectedDelivery === 'courier') deliveryCost = 490;
+
+            // Free delivery threshold over 3000 RUB
+            if (subtotal >= 3000 && cart.length > 0) {
+                deliveryCost = 0;
+                document.getElementById('free-delivery-badge').textContent = 'Бесплатно (заказ от 3000 ₽)';
+            } else {
+                document.getElementById('free-delivery-badge').textContent = 'При заказе от 3000 ₽';
+            }
+
+            // Gift wrap
+            const isGift = document.getElementById('gift-wrap-checkbox')?.checked;
+            const giftCost = isGift ? 350 : 0;
+            const giftRow = document.getElementById('checkout-gift-row');
+            if (giftRow) {
+                if (isGift) giftRow.classList.remove('hidden');
+                else giftRow.classList.add('hidden');
+            }
+
+            const finalTotal = subtotal + (cart.length > 0 ? deliveryCost : 0) + giftCost;
+
+            document.getElementById('checkout-summary-qty').textContent = qty;
+            document.getElementById('checkout-summary-subtotal').textContent = subtotal.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('checkout-summary-delivery').textContent = (deliveryCost === 0 ? '0 ₽ (Бесплатно)' : deliveryCost + ' ₽');
+            document.getElementById('checkout-summary-final').textContent = finalTotal.toLocaleString('ru-RU') + ' ₽';
+        }
+
+        // PHONE MASK FOR +7 (9XX) XXX-XX-XX
+        function setupPhoneMask() {
+            const input = document.getElementById('phone-input');
+            if (!input) return;
+
+            input.addEventListener('input', (e) => {
+                let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+                if (!x[2]) {
+                    e.target.value = x[1] ? '+7 (' : '';
+                } else {
+                    e.target.value = '+7 (' + x[2] + (x[3] ? ') ' + x[3] : '') + (x[4] ? '-' + x[4] : '') + (x[5] ? '-' + x[5] : '');
+                }
+            });
+        }
+
+        // FILTER BY PUBLISHER FROM PUBLISHERS PAGE
+        function filterByPublisher(publisherName) {
+            showSection('catalog');
+            resetFilters();
+            const checkboxes = document.querySelectorAll('.filter-publisher');
+            checkboxes.forEach(cb => {
+                if (cb.value === publisherName) {
+                    cb.checked = true;
+                }
+            });
+            applyFilters();
+        }
+
+        // SUBMIT CHECKOUT FORM
+        function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Пожалуйста, добавьте хотя бы одну книгу в корзину перед оформлением.');
+                return;
+            }
+
+            const randomNum = Math.floor(10000 + Math.random() * 90000);
+            document.getElementById('order-id-display').textContent = `#IVP-${randomNum}`;
+            
+            document.getElementById('success-modal').classList.remove('hidden');
+            
+            // Reset Cart
+            cart = [];
+            updateBadges();
+            renderCartDrawer();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            showSection('catalog');
+        }
+    </script>
+</body>
+</html>
